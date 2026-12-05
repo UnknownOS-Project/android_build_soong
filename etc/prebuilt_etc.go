@@ -94,6 +94,8 @@ func RegisterPrebuiltEtcBuildComponents(ctx android.RegistrationContext) {
 	ctx.RegisterModuleType("prebuilt_system", PrebuiltSystemFactory)
 	ctx.RegisterModuleType("prebuilt_first_stage_ramdisk", PrebuiltFirstStageRamdiskFactory)
 	ctx.RegisterModuleType("prebuilt_any", PrebuiltAnyFactory)
+	// UnknownOS: native libraries placed next to a preinstalled, unmodified app
+	ctx.RegisterModuleType("unknownos_prebuilt_app_lib", PrebuiltAnyFactory)
 	ctx.RegisterModuleType("prebuilt_lib", PrebuiltLibFactory)
 	ctx.RegisterModuleType("prebuilt_addon_d", PrebuiltAddonDFactory)
 
