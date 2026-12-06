@@ -95,7 +95,7 @@ func RegisterPrebuiltEtcBuildComponents(ctx android.RegistrationContext) {
 	ctx.RegisterModuleType("prebuilt_first_stage_ramdisk", PrebuiltFirstStageRamdiskFactory)
 	ctx.RegisterModuleType("prebuilt_any", PrebuiltAnyFactory)
 	// UnknownOS: native libraries placed next to a preinstalled, unmodified app
-	ctx.RegisterModuleType("unknownos_prebuilt_app_lib", PrebuiltAnyFactory)
+	ctx.RegisterModuleType("unknownos_prebuilt_app_lib", UnknownosPrebuiltAppLibFactory)
 	ctx.RegisterModuleType("prebuilt_lib", PrebuiltLibFactory)
 	ctx.RegisterModuleType("prebuilt_addon_d", PrebuiltAddonDFactory)
 
@@ -777,6 +777,14 @@ func PrebuiltAvbFactory() android.Module {
 
 // prebuilt_root is for a prebuilt artifact that is installed in
 // <partition>/ directory. Can't have any sub directories.
+// UnknownOS: own factory function for unknownos_prebuilt_app_lib. It must not
+// reuse PrebuiltAnyFactory: Soong maps each factory back to one module type
+// name (moduleTypeByFactory in android/register.go), so sharing it would make
+// generated prebuilt_any modules report this type and fail neverallow rules.
+func UnknownosPrebuiltAppLibFactory() android.Module {
+	return PrebuiltAnyFactory()
+}
+
 func PrebuiltRootFactory() android.Module {
 	module := &PrebuiltEtc{}
 	InitPrebuiltRootModule(module)
